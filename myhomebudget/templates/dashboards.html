@@ -1,0 +1,114 @@
+{% extends 'index.html' %}
+
+{% block title %}
+    <title>Dashboards</title>
+{% endblock %}
+
+{% block content %}
+<H1>Hi {{user.name}}, your amount is: {{user.amount}}<H1>
+<center><h1>Categories</h1></center>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Category ID</th>
+        <th scope="col">Name</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in category_lst %}
+      <tr>
+        <td>{{i.id}}</td>
+        <td>{{i.name}}</td>
+        <td>
+            <button class="btn btn-warning"><a href="{% url 'category_edit' i.id %}">Update</a></button>&nbsp;&nbsp;
+            <button class="btn btn-danger"><a href="{% url 'category_delete' i.id %}">Delete</a></button>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <br>
+  <center><h1>Expenses</h1></center>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Expense ID</th>
+        <th scope="col">Description</th>
+        <th scope="col">Price</th>
+        <th scope="col">Date</th>
+        <th scope="col">Category</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in expense_lst %}
+      <tr>
+        <td>{{i.id}}</td>
+        <td>{{i.description}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.date}}</td>
+        <td>{{i.category}}</td>
+        <td>
+            <button class="btn btn-warning"><a href="{% url 'expense_edit' i.id %}">Update</a></button>&nbsp;&nbsp;
+            <button class="btn btn-danger"><a href="{% url 'expense_delete' i.id %}">Delete</a></button>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+   <br>
+  <center><h1>Aggregations</h1></center>
+  <br>
+  <h2>Monthly expenses</h2>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in monthly_agg %}
+      <tr>
+        <td>{{i.month}}</td>
+        <td>{{i.s}}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+    <h2>Quarterly expenses</h2>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Quarter</th>
+        <th scope="col">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in quarterly_agg %}
+      <tr>
+        <td>{{i.quarter}}</td>
+        <td>{{i.s}}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+    <h2>Yearly expenses</h2>
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Year</th>
+        <th scope="col">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in yearly_agg %}
+      <tr>
+        <td>{{i.year}}</td>
+        <td>{{i.s}}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
